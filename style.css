@@ -1,0 +1,114 @@
+:root {
+  --cream: #FEFFF2;
+  --green: #506B52;
+  --ink: #2C332C;
+
+  /* Tweak the animations here */
+  --float-distance: 10px;
+  --float-speed: 4s;
+  --hover-size: 1.1;
+  --spin-speed: 0.8s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 24px 10vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Inclusive Sans", system-ui, sans-serif;
+  text-align: center;
+}
+
+/* ---------- Text ---------- */
+
+h1 {
+  margin-top: clamp(48px, 5vw, 70px);
+  font-size: clamp(26px, 6vw, 40px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+p {
+  margin-top: 12px;
+  font-size: clamp(18px, 4vw, 30px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.accent { color: var(--green); }
+.nowrap { white-space: nowrap; }
+
+.tools {
+  height: 1.18em;
+  width: auto;
+  vertical-align: -0.1em;
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.logo:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 24px;
+}
+
+.logo-float,
+.logo-grow,
+.logo-img { display: block; }
+
+.logo-img {
+  width: clamp(160px, 40vw, 222px);
+  height: auto;
+}
+
+/* 1. Always: gentle float */
+.logo-float {
+  animation: float var(--float-speed) ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  from { transform: translateY(calc(var(--float-distance) / 2)); }
+  to   { transform: translateY(calc(var(--float-distance) / -2)); }
+}
+
+/* 2. Hover: grow a little */
+.logo-grow {
+  transition: transform 0.3s ease-out;
+}
+
+@media (hover: hover) {
+  .logo:hover .logo-grow { transform: scale(var(--hover-size)); }
+}
+
+/* 3. Click: spin once */
+.logo-img.spin {
+  animation: spin var(--spin-speed) ease-in-out;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Turns off float + spin for people whose device is set to "reduce motion" */
+@media (prefers-reduced-motion: reduce) {
+  .logo-float,
+  .logo-img.spin { animation: none; }
+}

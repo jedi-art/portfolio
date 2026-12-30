@@ -1,11 +1,44 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jade's Portfolio Page</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio under maintenance</title>
+  <meta name="description" content="This portfolio is being rebuilt. Back soon!">
+  <meta name="theme-color" content="#FEFFF2">
+  <link rel="icon" href="jed-logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,600;1,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+  <main>
+    <!-- Three layers so the float, hover and spin never fight over "transform" -->
+    <button class="logo" type="button" aria-label="Spin the logo">
+      <span class="logo-float">
+        <span class="logo-grow">
+          <img class="logo-img" src="jed-logo.png" alt="" width="222" height="222" draggable="false">
+        </span>
+      </span>
+    </button>
+
+    <h1>
+      website under
+      <span class="nowrap"><span class="accent">[maintenance?]</span> <img class="tools" src="tools.png" alt=""></span>
+    </h1>
+    <p>something something about being back soon with a cool website!</p>
+  </main>
+
+  <script>
+    const logo = document.querySelector('.logo');
+    const logoImg = document.querySelector('.logo-img');
+
+    // Click: spin once. Clicks during a spin are ignored.
+    logo.addEventListener('click', () => logoImg.classList.add('spin'));
+    logoImg.addEventListener('animationend', () => logoImg.classList.remove('spin'));
+  </script>
 </body>
 </html>
