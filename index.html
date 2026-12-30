@@ -16,7 +16,6 @@
 </head>
 <body>
   <main>
-    <!-- Three layers so the float, hover and spin never fight over "transform" -->
     <button class="logo" type="button" aria-label="Spin the logo">
       <span class="logo-float">
         <span class="logo-grow">
@@ -27,16 +26,16 @@
 
     <h1>
       website under
-      <span class="nowrap"><span class="accent">[maintenance?]</span> <img class="tools" src="tools.png" alt=""></span>
+      <span class="nowrap"><span class="accent">[maintenance]</span> <img class="tools" src="tools.png" alt=""></span>
     </h1>
-    <p>something something about being back soon with a cool website!</p>
+    <p>more like a glow-up... new portfolio coming soon!</p>
   </main>
 
   <script>
     const logo = document.querySelector('.logo');
     const logoImg = document.querySelector('.logo-img');
 
-    // Click: spin once. Clicks during a spin are ignored.
+    //spin animation
     logo.addEventListener('click', () => logoImg.classList.add('spin'));
     logoImg.addEventListener('animationend', () => logoImg.classList.remove('spin'));
   </script>
