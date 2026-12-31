@@ -1,43 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Your maintenance cover. Turn it on or off inside maintenance.js -->
+  <script src="maintenance.js"></script>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio under maintenance</title>
-  <meta name="description" content="This portfolio is being rebuilt. Back soon!">
-  <meta name="theme-color" content="#FEFFF2">
-  <link rel="icon" href="jed-logo.png" type="image/png">
+  <title>Jade - Portfolio</title>
+  <link rel="icon" href="images/logo-green.png" type="image/png">
 
+  <!-- Font: Inclusive Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,600;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:wght@300..700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
+
+<!--
+  HOW TO ADD AN IMAGE
+  1. Put the file in the images folder.
+  2. Replace   <div class="placeholder"></div>
+     with      <img src="images/your-file.png" alt="What the image shows">
+  It gets cropped to fit the box automatically.
+
+  HOW TO ADD A LINK
+  Replace href="#" with the page, for example href="touchgrass.html"
+-->
+
 <body>
+
+  <!-- ============ SIDE NAV (sticky, shows from UX CASE STUDIES down) ============ -->
+  <header class="side-nav" id="side-nav">
+    <a class="side-logo" href="#home" aria-label="Back to home">
+      <img class="logo-green" src="images/logo-green.png" alt="">
+      <img class="logo-cream" src="images/logo-cream.png" alt="">
+    </a>
+    <nav class="nav nav-small" aria-label="Sticky">
+      <a class="nav-link" href="#home" data-section="home">HOME</a>
+      <a class="nav-link" href="#about" data-section="about">ABOUT</a>
+
+      <!-- WORK fades into the two sub links -->
+      <div class="nav-work">
+        <button class="nav-work-label" type="button" tabindex="-1" aria-hidden="true">WORK</button>
+        <div class="nav-sub">
+          <a class="nav-link" href="#ux-case-studies" data-section="ux-case-studies">UX CASE STUDIES</a>
+          <a class="nav-link" href="#graphic-design" data-section="graphic-design">GRAPHIC DESIGN</a>
+        </div>
+        <button class="nav-chevron" type="button" aria-label="Show work sections" aria-expanded="false">
+          <svg viewBox="0 0 104 64" aria-hidden="true"><polyline points="6,6 52,52 98,6"/></svg>
+        </button>
+      </div>
+
+      <a class="nav-link" href="#contact" data-section="contact">CONTACT</a>
+    </nav>
+  </header>
+
   <main>
-    <button class="logo" type="button" aria-label="Spin the logo">
-      <span class="logo-float">
-        <span class="logo-grow">
-          <img class="logo-img" src="jed-logo.png" alt="" width="222" height="222" draggable="false">
-        </span>
-      </span>
-    </button>
 
-    <h1>
-      website under
-      <span class="nowrap"><span class="accent">[maintenance]</span> <img class="tools" src="tools.png" alt=""></span>
-    </h1>
-    <p>more like a glow-up... new portfolio coming soon!</p>
+    <!-- ============ HOME + ABOUT (about scrolls over home) ============ -->
+    <div class="intro" id="home">
+
+      <!-- ------------ HOME / HERO ------------ -->
+      <section class="hero" aria-label="Home">
+        <div class="hero-stage">
+          <img class="hero-logo" src="images/logo-green.png" alt="Jade's logo">
+
+          <nav class="nav nav-big" aria-label="Main">
+            <a class="nav-link" href="#home" data-section="home">HOME</a>
+            <a class="nav-link" href="#about" data-section="about">ABOUT</a>
+
+            <!-- WORK fades into the two sub links -->
+            <div class="nav-work">
+              <button class="nav-work-label" type="button" tabindex="-1" aria-hidden="true">WORK</button>
+              <div class="nav-sub">
+                <a class="nav-link" href="#ux-case-studies" data-section="ux-case-studies">UX CASE STUDIES</a>
+                <a class="nav-link" href="#graphic-design" data-section="graphic-design">GRAPHIC DESIGN</a>
+              </div>
+              <button class="nav-chevron" type="button" aria-label="Show work sections" aria-expanded="false">
+                <svg viewBox="0 0 104 64" aria-hidden="true"><polyline points="6,6 52,52 98,6"/></svg>
+              </button>
+            </div>
+
+            <a class="nav-link" href="#contact" data-section="contact">CONTACT</a>
+          </nav>
+
+          <!-- CHARACTER: two drawings stacked, plus the pupils on top -->
+          <div class="character" id="character">
+            <img class="character-open" src="images/hero-open.png" alt="Drawing of a woman with long black hair">
+            <img class="character-closed" src="images/hero-closed.png" alt="">
+
+            <!-- Each <g> sits in the middle of one eye and is tilted to match it.
+                 data-reach-x / data-reach-y = how far the pupil can travel. r = pupil size. -->
+            <svg class="character-pupils" viewBox="0 0 1380 1760" aria-hidden="true">
+              <g transform="translate(522 880) rotate(-6)">
+                <circle class="pupil" r="26" data-reach-x="53" data-reach-y="21" data-tilt="-6"/>
+              </g>
+              <g transform="translate(952 821) rotate(-12)">
+                <circle class="pupil" r="22" data-reach-x="53" data-reach-y="21" data-tilt="-12"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ------------ ABOUT ------------ -->
+      <section class="about" id="about" aria-label="About">
+        <div class="about-inner">
+
+          <!-- HEADLINE: put a word in <span class="highlight"> to make it light green -->
+          <h2 class="headline" id="headline">BLAH BLAH <span class="highlight">JADE</span> some kind of headline sentence cool thing that shows ME who i am as a designer</h2>
+
+          <!-- TABS: each one shows its own set of photos below -->
+          <div class="tabs" role="tablist" aria-label="What I do">
+            <button class="tab is-active" type="button" role="tab" id="tab-designer" aria-controls="panel-designer" aria-selected="true">DESIGNER</button>
+            <button class="tab" type="button" role="tab" id="tab-developer" aria-controls="panel-developer" aria-selected="false" tabindex="-1">DEVELOPER</button>
+            <button class="tab" type="button" role="tab" id="tab-maker" aria-controls="panel-maker" aria-selected="false" tabindex="-1">MAKER</button>
+          </div>
+
+          <!-- SCRAPBOOK: 5 photos per tab -->
+          <div class="scrapbook" id="scrapbook">
+            <!-- DESIGNER photos -->
+            <div class="scrapbook-panel is-active" id="panel-designer" role="tabpanel" aria-labelledby="tab-designer">
+              <div class="photo photo-1"><div class="placeholder"></div></div>
+              <div class="photo photo-2"><div class="placeholder"></div></div>
+              <div class="photo photo-3"><div class="placeholder"></div></div>
+              <div class="photo photo-4"><div class="placeholder"></div></div>
+              <div class="photo photo-5"><div class="placeholder"></div></div>
+            </div>
+
+            <!-- DEVELOPER photos -->
+            <div class="scrapbook-panel" id="panel-developer" role="tabpanel" aria-labelledby="tab-developer">
+              <div class="photo photo-1"><div class="placeholder"></div></div>
+              <div class="photo photo-2"><div class="placeholder"></div></div>
+              <div class="photo photo-3"><div class="placeholder"></div></div>
+              <div class="photo photo-4"><div class="placeholder"></div></div>
+              <div class="photo photo-5"><div class="placeholder"></div></div>
+            </div>
+
+            <!-- MAKER photos -->
+            <div class="scrapbook-panel" id="panel-maker" role="tabpanel" aria-labelledby="tab-maker">
+              <div class="photo photo-1"><div class="placeholder"></div></div>
+              <div class="photo photo-2"><div class="placeholder"></div></div>
+              <div class="photo photo-3"><div class="placeholder"></div></div>
+              <div class="photo photo-4"><div class="placeholder"></div></div>
+              <div class="photo photo-5"><div class="placeholder"></div></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ UX CASE STUDIES ============ -->
+    <section class="section" id="ux-case-studies" aria-labelledby="ux-title">
+      <!-- Big logo that slides off the right side as you scroll in -->
+      <!-- <img class="sliding-logo" id="sliding-logo" src="images/logo-green.png" alt=""> -->
+
+      <div class="section-inner">
+        <h2 class="section-title" id="ux-title">UX CASE STUDIES</h2>
+        <p class="section-intro">[ Some stuff about what this is about and what i do as a ux designer.]</p>
+
+        <!-- To add a project, copy one whole <li>...</li> -->
+        <ul class="ux-grid">
+          <!-- UX PROJECT 1 -->
+          <li class="reveal">
+            <a class="ux-card" href="#"> <!-- TODO: link to the case study page -->
+              <div class="ux-meta"><span>[Org Name], (Year)</span><span>mobile/desktop</span></div>
+              <div class="ux-image"><img src="images/ux-touchgrass.png" alt="TouchGrass! app home screen on a phone"></div>
+              <h3>TouchGrass! - Encouraging low-income teens to engage with the outdoors.</h3>
+              <p>Blah blah blah [brief description of project and my role in it and what type of project it is]</p>
+            </a>
+          </li>
+
+          <!-- UX PROJECT 2 -->
+          <li class="reveal">
+            <a class="ux-card" href="#"> <!-- TODO: link to the case study page -->
+              <div class="ux-meta"><span>BRIDGEGOOD, (2025)</span><span>mobile</span></div>
+              <div class="ux-image"><img src="images/ux-glow.png" alt="GLOW app screens"></div>
+              <h3>GLOW - Blah blah blah [brief little blurb] about project.</h3>
+              <p>Blah blah blah [brief description of project and my role in it and what type of project it is]</p>
+            </a>
+          </li>
+
+          <!-- UX PROJECT 3 -->
+          <li class="reveal">
+            <a class="ux-card" href="#"> <!-- TODO: link to the case study page -->
+              <div class="ux-meta"><span>[Org Name], (Year)</span><span>mobile/desktop</span></div>
+              <div class="ux-image"><div class="placeholder"></div></div>
+              <h3>TouchGrass! - Encouraging teens to engage with the outdoors.</h3>
+              <p>Blah blah blah [brief description of project and my role in it and what type of project it is]</p>
+            </a>
+          </li>
+
+          <!-- UX PROJECT 4 -->
+          <li class="reveal">
+            <a class="ux-card" href="#"> <!-- TODO: link to the case study page -->
+              <div class="ux-meta"><span>BRIDGEGOOD, (2025)</span><span>mobile</span></div>
+              <div class="ux-image"><div class="placeholder"></div></div>
+              <h3>GLOW - Blah blah blah [brief little blurb] about project.</h3>
+              <p>Blah blah blah [brief description of project and my role in it and what type of project it is]</p>
+            </a>
+          </li>
+
+          <!-- UX PROJECT 5 -->
+          <li class="reveal">
+            <a class="ux-card" href="#"> <!-- TODO: link to the case study page -->
+              <div class="ux-meta"><span>[Org Name], (Year)</span><span>mobile/desktop</span></div>
+              <div class="ux-image"><div class="placeholder"></div></div>
+              <h3>TouchGrass! - Encouraging teens to engage with the outdoors.</h3>
+              <p>Blah blah blah [brief description of project and my role in it and what type of project it is]</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ GRAPHIC DESIGN ============ -->
+    <section class="section" id="graphic-design" aria-labelledby="gd-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="gd-title">GRAPHIC DESIGN</h2>
+        <p class="section-intro">[ Some stuff about what this is about and what i do as a graphic designer.]</p>
+
+        <!-- FILTERS: data-filter must match a project's data-category -->
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">
+            <svg class="dot-green" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14,6.4 11.7,13.4 4.3,13.4 2,6.4"/></svg>All Work
+          </button>
+          <button class="filter" type="button" data-filter="freelance" aria-pressed="false">
+            <svg class="dot-red" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14,6.4 11.7,13.4 4.3,13.4 2,6.4"/></svg>Freelance
+          </button>
+          <button class="filter" type="button" data-filter="community" aria-pressed="false">
+            <svg class="dot-blue" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14,6.4 11.7,13.4 4.3,13.4 2,6.4"/></svg>Community
+          </button>
+          <button class="filter" type="button" data-filter="community-2" aria-pressed="false">
+            <svg class="dot-yellow" viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,2 14,6.4 11.7,13.4 4.3,13.4 2,6.4"/></svg>Community
+          </button>
+        </div>
+
+        <!-- To add a project, copy one whole <li>...</li>.
+             data-category sets which filter shows it AND its title color:
+             freelance = green, community = tan, community-2 = gray blue -->
+        <ul class="gd-grid" id="gd-grid">
+          <!-- GRAPHIC DESIGN PROJECT 1 -->
+          <li class="gd-item reveal" data-category="freelance">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><img src="images/gd-holy-basil-pho.png" alt="Holy Basil Pho menu cover"></div>
+              <div class="gd-caption">
+                <h3>Holy Basil Pho: Menu Redesign</h3>
+                <p class="gd-date">June 2023 - Present</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 2 -->
+          <li class="gd-item reveal" data-category="freelance">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><img src="images/gd-kirin.png" alt="Kirin Chinese Restaurant menu"></div>
+              <div class="gd-caption">
+                <h3>Kirin Chinese Restaurant: Menu Redesign (2)</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 3 -->
+          <li class="gd-item reveal" data-category="freelance">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><img src="images/gd-shabu-shack.png" alt="Shabu Shack all-you-can-eat poster"></div>
+              <div class="gd-caption">
+                <h3>Shabu Shack: Social media and print media design</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 4 -->
+          <li class="gd-item reveal" data-category="freelance">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><div class="placeholder"></div></div>
+              <div class="gd-caption">
+                <h3>Project Name: Blah lalala lalala bababa</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 5 -->
+          <li class="gd-item reveal" data-category="community">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><div class="placeholder"></div></div>
+              <div class="gd-caption">
+                <h3>Project Name: Blah lalala lalala bababa</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 6 -->
+          <li class="gd-item reveal" data-category="community">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><div class="placeholder"></div></div>
+              <div class="gd-caption">
+                <h3>Project Name: Blah lalala lalala bababa</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 7 -->
+          <li class="gd-item reveal" data-category="community-2">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><div class="placeholder"></div></div>
+              <div class="gd-caption">
+                <h3>Project Name: Blah lalala lalala bababa</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 8 -->
+          <li class="gd-item reveal" data-category="community-2">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><div class="placeholder"></div></div>
+              <div class="gd-caption">
+                <h3>Project Name: Blah lalala lalala bababa</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+
+          <!-- GRAPHIC DESIGN PROJECT 9 -->
+          <li class="gd-item reveal" data-category="community-2">
+            <a class="gd-card" href="#"> <!-- TODO: link to the project page -->
+              <div class="gd-image"><div class="placeholder"></div></div>
+              <div class="gd-caption">
+                <h3>Project Name: Blah lalala lalala bababa</h3>
+                <p class="gd-date">Month Year - Month Year</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div class="section-inner">
+        <h2 class="visually-hidden" id="contact-title">CONTACT</h2>
+        <!-- TODO: email looks like href="mailto:you@email.com" -->
+        <a href="#" aria-label="Email"><img class="icon-email" src="images/icon-email.png" alt=""></a>
+        <!-- TODO: your LinkedIn profile link -->
+        <a href="#" aria-label="LinkedIn"><img class="icon-linkedin" src="images/icon-linkedin.png" alt=""></a>
+      </div>
+    </section>
+
   </main>
-
-  <script>
-    const logo = document.querySelector('.logo');
-    const logoImg = document.querySelector('.logo-img');
-
-    //spin animation
-    logo.addEventListener('click', () => logoImg.classList.add('spin'));
-    logoImg.addEventListener('animationend', () => logoImg.classList.remove('spin'));
-  </script>
 </body>
 </html>

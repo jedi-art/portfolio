@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio under maintenance</title>
+  <meta name="description" content="This portfolio is being rebuilt. Back soon!">
+  <meta name="theme-color" content="#FEFFF2">
+  <link rel="icon" href="images/jed-logo.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:ital,wght@0,600;1,300&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="maintenance.css">
+</head>
+<body>
+  <main>
+    <button class="logo" type="button" aria-label="Spin the logo">
+      <span class="logo-float">
+        <span class="logo-grow">
+          <img class="logo-img" src="images/jed-logo.png" alt="" width="222" height="222" draggable="false">
+        </span>
+      </span>
+    </button>
+
+    <h1>
+      website under
+      <span class="nowrap"><span class="accent">[maintenance]</span> <img class="tools" src="images/tools.png" alt=""></span>
+    </h1>
+    <p>more like a glow-up... new portfolio coming soon!</p>
+  </main>
+
+  <script>
+    const logo = document.querySelector('.logo');
+    const logoImg = document.querySelector('.logo-img');
+
+    //spin animation
+    logo.addEventListener('click', () => logoImg.classList.add('spin'));
+    logoImg.addEventListener('animationend', () => logoImg.classList.remove('spin'));
+  </script>
+</body>
+</html>
